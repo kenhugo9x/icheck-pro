@@ -74,3 +74,11 @@ Bộ PWA tĩnh gồm HTML5, CSS3, Vanilla JavaScript, Web App Manifest và Servi
 - Logo hiển thị theo kích thước width: min(260px, 68vw), height: auto, object-fit: contain.
 - Không bo góc, cắt khung, đổ bóng hoặc ẩn tràn ở ảnh và khung chứa logo.
 - Service Worker cache nâng lên icheck-pro-v1.0.9.
+
+
+## v1.0.3 – Tách Icon / Splash và tự động cập nhật
+- `icon.png` là biểu tượng ứng dụng iCheck Pro (512×512); `icon-192.png` vẫn dùng cho Android.
+- `splash.png` là ảnh con ngựa vàng, chỉ được dùng trong HTML/CSS `#splash-screen` và thẻ iOS startup image.
+- Manifest và `apple-touch-icon` trỏ đến icon ứng dụng; iOS startup image trỏ đến `splash.png`.
+- Service Worker dùng `CACHE_VERSION = 'v1.0.3'`, gọi `skipWaiting()` khi cài và `clients.claim()` khi kích hoạt.
+- App kiểm tra cập nhật khi khởi chạy và khi quay lại foreground; tự tải lại khi controller mới được kích hoạt.

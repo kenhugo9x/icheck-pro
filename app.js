@@ -107,3 +107,41 @@ function setupInstall(){
 if("serviceWorker" in navigator && location.protocol!=="file:"){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(err=>console.warn("SW registration failed",err)))}
 renderChecklist();setupInstall();
 setTimeout(()=>$("#splash-screen")?.remove(),2600);
+
+
+// PWA auto-update: kiểm tra bản mới khi mở app và khi quay lại ứng dụng.
+(function setupPwaAutoUpdate() {
+  if (!("serviceWorker" in navigator) || location.protocol === "file:") return;
+
+  let refreshing = false;
+  navigator.serviceWorker.addEventListener("controllerchange", () => {
+    if (refreshing) return;
+    refreshing = true;
+    window.location.reload();
+  });
+
+  let swRegistration = null;
+
+  async function checkForUpdate() {
+    if (!swRegistration) return;
+    try {
+      await swRegistration.update();
+    } catch (error) {
+      console.warn("Không thể kiểm tra bản cập nhật iCheck Pro:", error);
+    }
+  }
+
+  window.addEventListener("load", async () => {
+    try {
+      swRegistration = await navigator.serviceWorker.register("./sw.js");
+      await checkForUpdate();
+    } catch (error) {
+      console.warn("SW registration failed", error);
+    }
+  });
+
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible") checkForUpdate();
+  });
+})();
+

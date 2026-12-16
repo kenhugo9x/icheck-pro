@@ -1,4 +1,5 @@
-const CACHE_NAME = "icheck-pro-v1.0.9";
+const CACHE_VERSION = 'v1.0.3';
+const CACHE_NAME = `icheck-pro-${CACHE_VERSION}`;
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -6,6 +7,7 @@ const APP_SHELL = [
   "./app.js",
   "./manifest.json",
   "./splash.png",
+  "./icon.png",
   "./icon-192.png",
   "./icon-512.png"
 ];
@@ -34,8 +36,8 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(request.url);
   if (request.method !== "GET" || url.origin !== self.location.origin) return;
 
-  // Luôn thử lấy HTML/JS/CSS mới khi có mạng; dùng cache làm phương án Offline.
-  const isAppCode = request.mode === "navigate" || /\\.(?:html|js|css|json)$/.test(url.pathname);
+  // HTML, JavaScript, CSS và JSON: ưu tiên bản mới từ mạng, dùng cache khi offline.
+  const isAppCode = request.mode === "navigate" || /\.(?:html|js|css|json)$/.test(url.pathname);
   if (isAppCode) {
     event.respondWith(
       fetch(request).then((response) => {
