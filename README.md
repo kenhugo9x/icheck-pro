@@ -47,3 +47,10 @@ Bộ PWA tĩnh gồm HTML5, CSS3, Vanilla JavaScript, Web App Manifest và Servi
 - `icon-192.png` và `icon-512.png` dùng đúng hình iCheck Pro do người dùng cung cấp.
 - Splash screen vẫn dùng riêng `splash.png`.
 - Service Worker đã tăng cache lên `icheck-pro-v1.0.5` để nhận icon mới.
+
+
+## v1.0.6 – Làm mới giao diện và checklist
+- Logo ở thanh tiêu đề trong ứng dụng dùng cùng icon iCheck Pro với màn hình chính.
+- Favicon đổi sang icon iCheck Pro, không dùng ảnh splash.
+- CSS/JavaScript có tham số phiên bản mới và Service Worker tăng cache lên v1.0.6.
+- Checklist trong mã nguồn gồm 6 nhóm, 22 mục.
