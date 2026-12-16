@@ -54,3 +54,16 @@ Bộ PWA tĩnh gồm HTML5, CSS3, Vanilla JavaScript, Web App Manifest và Servi
 - Favicon đổi sang icon iCheck Pro, không dùng ảnh splash.
 - CSS/JavaScript có tham số phiên bản mới và Service Worker tăng cache lên v1.0.6.
 - Checklist trong mã nguồn gồm 6 nhóm, 22 mục.
+
+
+## v1.0.7 – Hướng dẫn test màn hình
+- Bổ sung từ khóa YouTube và liên kết tìm kiếm video iPhone screen/dead pixel/RGB/touch test trong chi tiết mục Điểm chết, ám màu, sọc và lưu ảnh.
+- Nhắc người dùng chọn video toàn màn hình và coi đây là bước kiểm tra sơ bộ.
+- CSS/JavaScript có phiên bản mới; Service Worker cache v1.0.7.
+
+
+## v1.0.8 – Hướng dẫn YouTube gọn nhẹ
+- Bỏ nút mở YouTube tự động.
+- Chỉ hiển thị tên từ khóa và hướng dẫn để người mua tự mở YouTube ngay trên iPhone đang kiểm tra.
+- Không yêu cầu cài ứng dụng test màn hình riêng.
+- Service Worker cache được nâng lên v1.0.8.

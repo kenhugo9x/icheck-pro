@@ -1,4 +1,4 @@
-const CACHE_NAME = "icheck-pro-v1.0.6";
+const CACHE_NAME = "icheck-pro-v1.0.8";
 const APP_SHELL = [
   "./",
   "./index.html",
