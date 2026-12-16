@@ -67,3 +67,10 @@ Bộ PWA tĩnh gồm HTML5, CSS3, Vanilla JavaScript, Web App Manifest và Servi
 - Chỉ hiển thị tên từ khóa và hướng dẫn để người mua tự mở YouTube ngay trên iPhone đang kiểm tra.
 - Không yêu cầu cài ứng dụng test màn hình riêng.
 - Service Worker cache được nâng lên v1.0.8.
+
+
+## v1.0.9 – Sửa Splash Screen
+- Splash phủ toàn màn hình bằng nền đen #000000, position fixed, inset 0, z-index 9999.
+- Logo hiển thị theo kích thước width: min(260px, 68vw), height: auto, object-fit: contain.
+- Không bo góc, cắt khung, đổ bóng hoặc ẩn tràn ở ảnh và khung chứa logo.
+- Service Worker cache nâng lên icheck-pro-v1.0.9.
