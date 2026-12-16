@@ -1,29 +1,49 @@
-# iCheck Pro – Check iPhone Cũ
+# iCheck Pro – Check iPhone Cũ (v1.0.3)
 
-## Chạy thử
-Đưa toàn bộ file trong thư mục này lên một host HTTPS (GitHub Pages, Netlify hoặc Vercel), sau đó mở `index.html`.
+Bộ PWA tĩnh gồm HTML5, CSS3, Vanilla JavaScript, Web App Manifest và Service Worker. Không cần build step hay framework.
 
-## Lưu ý về splash.png
-File `splash.png` đã được thay bằng logo ngựa vàng bạn cung cấp, giữ nguyên artwork trên nền đen. Hai file `icon-192.png` và `icon-512.png` là biểu tượng vuông được tạo từ cùng logo để khai báo đúng kích thước trong manifest.
+## Các file
+- `index.html`: cấu trúc giao diện, metadata PWA/iOS và splash HTML.
+- `style.css`: giao diện mobile-first, checklist, dialog, splash.
+- `app.js`: 6 nhóm checklist (22 mục), hướng dẫn chi tiết, tra cứu mã máy, tiến độ và lưu LocalStorage.
+- `manifest.json`: cấu hình cài đặt PWA.
+- `sw.js`: cache app shell, cập nhật HTML/JS/CSS theo network-first và fallback cache khi Offline.
+- `splash.png`: logo Mùa gốc do người dùng cung cấp trên nền đen.
+- `icon-192.png`, `icon-512.png`: icon vuông tạo từ logo để khai báo manifest.
 
-## Triển khai GitHub Pages
-1. Tạo repository mới trên GitHub.
-2. Upload đủ 6 file: `index.html`, `style.css`, `app.js`, `manifest.json`, `sw.js`, `splash.png`.
-3. Vào Settings → Pages → Deploy from a branch → chọn `main` và `/root` → Save.
-4. Mở URL HTTPS GitHub Pages. Mở online lần đầu để Service Worker tải và cache app shell.
+## Đưa lên GitHub Pages
+1. Giải nén ZIP.
+2. Mở repository `kenhugo9x/icheck-pro`.
+3. Upload toàn bộ nội dung bên trong thư mục `iCheck-Pro-Full-v1.0.3` vào thư mục gốc repository, chọn ghi đè các file cùng tên.
+4. Chờ GitHub Pages deploy hoàn tất.
+5. Mở `https://kenhugo9x.github.io/icheck-pro/` khi có mạng ít nhất một lần để tải app shell và đăng ký Service Worker.
 
-## Netlify / Vercel
-Kéo thả thư mục này lên Netlify hoặc import repository vào Vercel. Hai nền tảng tự cấp HTTPS.
+## Cập nhật trên điện thoại sau khi upload
+- Đóng hẳn cửa sổ PWA đang mở.
+- Mở website bằng Chrome, tải lại trang khi có mạng.
+- Nếu vẫn thấy bản cũ: Chrome → Cài đặt → Cài đặt trang web → `kenhugo9x.github.io` → Xóa dữ liệu; sau đó mở lại URL. Việc xóa dữ liệu trang web có thể xóa tiến độ checklist đang lưu trên máy, nên hãy cân nhắc trước.
+- Cache version hiện tại: `icheck-pro-v1.0.3`.
 
-## Cài đặt
-- Android: dùng Chrome/Samsung Internet tương thích; khi trình duyệt đủ điều kiện, nút Cài đặt ứng dụng sẽ xuất hiện.
-- iPhone/iPad: mở bằng Safari → Chia sẻ → Thêm vào MH chính.
-- PWA không thể cài theo cùng một cách trên mọi trình duyệt/hệ điều hành. iOS không hỗ trợ `beforeinstallprompt`; Android cũng chỉ phát sự kiện khi đáp ứng điều kiện cài đặt.
+## Giới hạn nền tảng
+- Offline dùng được sau khi app shell đã được tải thành công ít nhất một lần khi online; không thể đảm bảo Offline 100% ở lần truy cập đầu.
+- iOS cài PWA qua Safari → Chia sẻ → Thêm vào MH chính. Android hiển thị prompt cài đặt tùy trình duyệt và điều kiện của hệ điều hành.
+- Splash HTML hiển thị khi trang được tải. Splash native của iOS có cơ chế riêng và không thể ép đồng nhất mọi đời iPhone chỉ bằng một ảnh startup.
+- Checklist lưu cục bộ trên trình duyệt/thiết bị; không tự đồng bộ sang thiết bị khác.
+- Website không tự đọc được IMEI, pin, linh kiện, iCloud hay MDM. Người mua phải kiểm tra trực tiếp và yêu cầu chủ máy phối hợp.
 
-## Offline và dữ liệu
-- Service Worker cache app shell sau lần truy cập online đầu tiên. Không thể đảm bảo offline 100% ở lần mở đầu tiên khi chưa tải tài nguyên.
-- Checklist lưu trên `localStorage` của trình duyệt/thiết bị hiện tại; dữ liệu không tự đồng bộ giữa thiết bị hoặc trình duyệt.
-- Khi cập nhật file, đổi `CACHE_NAME` trong `sw.js` để phát hành cache version mới.
+## Kiểm tra kỹ thuật đã thực hiện
+- `node --check app.js`
+- `node --check sw.js`
+- Kiểm tra đủ 6 nhóm / 22 mục trong dữ liệu checklist.
 
-## Giới hạn kiểm định
-Ứng dụng chỉ hướng dẫn thao tác; website không có quyền đọc IMEI, pin, linh kiện, Face ID hay trạng thái iCloud/MDM trực tiếp. Mục xóa máy phải do người bán thực hiện sau khi sao lưu dữ liệu và đăng xuất tài khoản. Kiểm tra Activation Lock/MDM trong quá trình kích hoạt sau khi xóa, có mạng và có sự phối hợp của chủ sở hữu.
+
+## Icon thương hiệu iCheck Pro (v1.0.4)
+- `icon-192.png` và `icon-512.png`: biểu tượng iCheck Pro mới (điện thoại + kính lúp + dấu kiểm vàng), dùng cho màn hình chính và launcher.
+- `splash.png`: giữ riêng logo ngựa vàng Mùa làm màn hình Splash; không dùng làm icon ứng dụng.
+- Cache Service Worker đã tăng lên `icheck-pro-v1.0.4`.
+
+
+## Icon thương hiệu v1.0.5
+- `icon-192.png` và `icon-512.png` dùng đúng hình iCheck Pro do người dùng cung cấp.
+- Splash screen vẫn dùng riêng `splash.png`.
+- Service Worker đã tăng cache lên `icheck-pro-v1.0.5` để nhận icon mới.

@@ -82,8 +82,14 @@ $("#checklist").addEventListener("click",e=>{
 $("#close-dialog").onclick=$("#dialog-done").onclick=()=>$("#detail-dialog").close();
 $("#reset-btn").addEventListener("click",()=>{if(confirm("Xóa toàn bộ tiến độ kiểm tra trên thiết bị này và bắt đầu máy mới?")){state={checks:{}};saveState();renderChecklist();window.scrollTo({top:0,behavior:"smooth"})}});
 $("#model-code").addEventListener("input",e=>{
- const code=e.target.value.trim().toUpperCase();const first=code[0];const suffix=code.match(/[A-Z]{2}\\/A$/)?.[0]||"";
- const types={M:"M: thường là máy bán lẻ (Retail). Không thể kết luận máy mới 100% hoặc chưa kích hoạt chỉ từ chữ M.",N:"N: thường được hiểu là máy đổi bảo hành (Replacement). Tình trạng và lịch sử thực tế vẫn cần xác minh.",F:"F: thường gắn với máy tân trang/refurbished trong một số mã sản phẩm. Không đủ để kết luận quy trình tân trang hoặc chất lượng.",P:"P: thường là mã máy cá nhân hóa/khắc theo yêu cầu.",3:"3: có thể là mã thiết bị dùng cho mục đích đặc biệt/trưng bày ở một số trường hợp; không có quy tắc phổ quát đủ chắc để khẳng định máy demo."};
+ const code=e.target.value.trim().toUpperCase();const first=code[0];const suffix=code.match(/[A-Z]{2}\/A$/)?.[0]||"";
+ const types = {
+  M: "M: thường là máy bán lẻ (Retail). Không thể kết luận máy mới 100% hoặc chưa kích hoạt chỉ từ chữ M.",
+  N: "N: thường được hiểu là máy đổi bảo hành (Replacement). Tình trạng và lịch sử thực tế vẫn cần xác minh.",
+  F: "F: thường gắn với máy tân trang/refurbished trong một số mã sản phẩm. Không đủ để kết luận quy trình tân trang hoặc chất lượng.",
+  P: "P: thường là mã máy cá nhân hóa/khắc theo yêu cầu.",
+  "3": "3: có thể là mã thiết bị dùng cho mục đích đặc biệt/trưng bày ở một số trường hợp; không có quy tắc phổ quát đủ chắc để khẳng định máy demo."
+};
  const regions={"VN/A":"Việt Nam","LL/A":"Hoa Kỳ","ZP/A":"Hong Kong / một số thị trường","J/A":"Nhật Bản","KH/A":"Hàn Quốc"};
  let out=code?`${types[first]||"Chưa nhận diện được ký tự đầu. Hãy nhập Part Number đầy đủ trong mục Giới thiệu."}${suffix?`<br><b>Hậu tố ${suffix}:</b> ${regions[suffix]||"Mã thị trường cần tra cứu thêm."}`:""}`:"Nhập mã để xem giải thích.";
  $("#model-result").innerHTML=out;
